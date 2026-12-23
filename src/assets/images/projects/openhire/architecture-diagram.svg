@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="system-ui, sans-serif" role="img" aria-label="React app in the browser talks to Supabase for data and OpenRouter for questions. Whisper runs in the browser.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="800" height="380" fill="#fff"/>
+<rect x="30" y="40" width="350" height="300" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="6 5"/>
+<text x="50" y="68" fill="#475569" font-size="15">Browser (static site on Vercel)</text>
+<g stroke-width="2"><rect x="70" y="95" width="270" height="85" rx="8" fill="#dbeafe" stroke="#2563eb"/><rect x="70" y="235" width="270" height="80" rx="8" fill="#ede9fe" stroke="#7c3aed"/><rect x="540" y="75" width="230" height="85" rx="8" fill="#dcfce7" stroke="#16a34a"/><rect x="540" y="220" width="230" height="85" rx="8" fill="#ffedd5" stroke="#ea580c"/></g>
+<g fill="#0f172a" font-size="17" font-weight="600" text-anchor="middle"><text x="205" y="130">React + Vite app</text><text x="205" y="268">Whisper speech-to-text</text><text x="655" y="110">Supabase</text><text x="655" y="255">OpenRouter</text></g>
+<g fill="#334155" font-size="14" text-anchor="middle"><text x="205" y="155">React Router, Bootstrap</text><text x="205" y="292">@xenova/transformers</text><text x="655" y="135">interviews, questions, answers</text><text x="655" y="280">AI question generation</text></g>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#a)" marker-start="url(#a)"><path d="M340 120H538"/><path d="M340 160L538 255"/><path d="M205 180V233"/></g>
+</svg>
