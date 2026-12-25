@@ -1,0 +1,84 @@
+/* Design tokens, copied from the "Portfolia" Figma file.
+   Change a value here and it changes across the whole site. */
+:root {
+  /* Paper */
+  --paper: #fafbf8;
+  --paper-back: #eef0ec;
+  --rule: #cfddeb;
+  --margin-line: #eba9a4;
+  --desk: #30343b;
+  --binding-bar: #4d566a;
+
+  /* Ink */
+  --ink: #1c2333;
+  --ink-soft: #4d566a;
+  --pen-blue: #2347c5;
+  --pen-red: #cf2e2a;
+
+  /* Tape, sticky notes and notice board */
+  --tape: #f3de8a;
+  --board: #e4d3b5;
+  --board-edge: #a5845a;
+
+  --shadow-card: 0 4px 4px #1a1a332e;
+
+  --font-hand: 'Reenie Beanie', cursive; /* headings, links, notes */
+  --font-body: 'Patrick Hand', cursive; /* paragraphs */
+
+  /* Phone sizes (font shorthand: size / line height, then family) */
+  --text-title: 64px / 69px var(--font-hand);
+  --text-name: 42px / 42px var(--font-hand);
+  --text-note: 32px / 35px var(--font-hand);
+  --text-label: 30px / 30px var(--font-hand);
+  --text-body: 18px / 25px var(--font-body);
+
+  --line-gap: 26px; /* distance between ruled lines */
+  --first-line: 84px; /* where the first ruled line sits */
+  --margin-x: 34px; /* red margin line */
+  --margin-w: 1.5px;
+  --ring-gap: 28px; /* distance between binding rings */
+  --binding-w: 28px;
+  --page-left: 44px;
+  --page-right: 16px;
+}
+
+/* Laptop */
+@media (min-width: 768px) {
+  :root {
+    --text-title: 104px / 112px var(--font-hand);
+    --text-name: 56px / 56px var(--font-hand);
+    --text-note: 38px / 42px var(--font-hand);
+    --text-label: 34px / 34px var(--font-hand);
+    --text-body: 22px / 28px var(--font-body);
+
+    --line-gap: 28px;
+    --first-line: 134px;
+    --margin-x: 96px;
+    --margin-w: 2px;
+    --ring-gap: 60px;
+    --binding-w: 60px;
+    --page-left: 140px;
+    --page-right: 80px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1600px) {
+  :root {
+    --text-title: 125px / 134px var(--font-hand);
+    --text-name: 67px / 67px var(--font-hand);
+    --text-note: 46px / 50px var(--font-hand);
+    --text-label: 41px / 41px var(--font-hand);
+    --text-body: 26px / 34px var(--font-body);
+
+    /* Figma has 33.6px and 160.8px; whole pixels keep the lines sharp */
+    --line-gap: 34px;
+    --first-line: 161px;
+    --margin-x: 115px;
+    --margin-w: 2.4px;
+    --ring-gap: 72px;
+    --binding-w: 72px;
+    --page-left: 264px;
+    --page-right: 192px;
+  }
+}
