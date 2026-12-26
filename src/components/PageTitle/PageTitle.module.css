@@ -1,0 +1,15 @@
+.title {
+  position: relative;
+  width: fit-content;
+  margin-left: -10px;
+  padding: 10px 20px 12px 24px;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .title {
+    margin-left: calc(-28px * var(--s));
+    padding: calc(18px * var(--s)) calc(66px * var(--s)) calc(16px * var(--s))
+      calc(64px * var(--s));
+  }
+}

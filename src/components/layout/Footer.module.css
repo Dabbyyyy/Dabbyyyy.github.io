@@ -1,0 +1,33 @@
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: var(--content-max);
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 2px dashed var(--ink-soft);
+}
+
+.footer:focus {
+  outline: none;
+}
+
+.links {
+  --links-gap: 28px;
+  font: var(--text-note);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px calc(48px * var(--s));
+    margin-top: calc(47px * var(--s));
+    padding: calc(28px * var(--s)) 0;
+  }
+
+  .links {
+    --links-gap: calc(48px * var(--s));
+  }
+}

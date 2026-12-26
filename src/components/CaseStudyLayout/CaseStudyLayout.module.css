@@ -1,0 +1,63 @@
+.back {
+  position: absolute;
+  top: 10px;
+  left: 116px;
+  padding: 3px 18px 3px 16px;
+  border-radius: 0 8px 8px 0;
+  background: var(--tape);
+  color: inherit;
+  font: 30px / 34px var(--font-hand);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.content {
+  max-width: var(--content-max);
+  min-height: 40svh;
+  padding: 36px 0;
+}
+
+.soon {
+  color: var(--pen-blue);
+  font: var(--text-name);
+}
+
+/* Phone: one under the other, Next first */
+.previousAndNext {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: var(--content-max);
+  font: var(--text-note);
+}
+
+/* Very narrow phones, where the back tab would run off the page */
+@media (max-width: 370px) {
+  .back {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .back {
+    top: calc(14px * var(--s));
+    left: calc(184px * var(--s));
+    padding: calc(4px * var(--s)) calc(22px * var(--s)) calc(4px * var(--s))
+      calc(20px * var(--s));
+    font: var(--text-note);
+  }
+
+  .content {
+    padding: calc(40px * var(--s)) 0 calc(64px * var(--s));
+  }
+
+  .previousAndNext {
+    flex-flow: row wrap;
+    font: var(--text-name);
+  }
+
+  .next {
+    margin-left: auto;
+  }
+}

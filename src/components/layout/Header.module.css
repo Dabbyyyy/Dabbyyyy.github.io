@@ -1,0 +1,225 @@
+/* Yellow tabs: Menu, Close */
+.tab {
+  padding: 3px 18px 3px 16px;
+  border: 0;
+  border-radius: 0 8px 8px 0;
+  background: var(--tape);
+  font: 30px / 34px var(--font-hand);
+}
+
+.menuTab {
+  position: fixed;
+  top: 10px;
+  left: 28px;
+  z-index: 10;
+}
+
+/* Holds the grey-out and the menu page. Hidden until .open is added; the
+   visibility delay lets the closing flip finish first. */
+.menu {
+  --menu-s: 0.84;
+  /* 1px on a 390px wide phone, smaller on narrower ones so the text fits */
+  --u: min(1px, 0.2564vw);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  visibility: hidden;
+  perspective: 2400px;
+  perspective-origin: left center;
+  transition: visibility 0s 0.45s;
+}
+
+.greyOut {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  box-shadow: 10px 0 28px rgb(28 35 51 / 35%);
+  transform: rotateY(-90deg);
+  transform-origin: left center;
+  transition: transform 0.45s ease-in;
+}
+
+.open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.open .greyOut {
+  opacity: 0.5;
+}
+
+.open .sheet {
+  transform: none;
+  transition-timing-function: ease-out;
+}
+
+.closeTab {
+  position: absolute;
+  top: 10px;
+  left: 28px;
+  z-index: 1;
+}
+
+.scroller {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 82px 0 52px calc(52 * var(--u));
+}
+
+.home {
+  display: flex;
+  gap: calc(20 * var(--u));
+  width: fit-content;
+  color: inherit;
+  text-decoration: none;
+}
+
+.avatar {
+  flex: none;
+  align-self: flex-start;
+  width: calc(80 * var(--u));
+  margin-top: 10px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hello,
+.name {
+  display: block;
+}
+
+.hello {
+  font: calc(42 * var(--u)) / 1 var(--font-hand);
+}
+
+.name {
+  font: calc(54 * var(--u)) / 1 var(--font-hand);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 58px 0 40px;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: block;
+  padding: 5px 17px;
+  color: inherit;
+  font: calc(54 * var(--u)) / 1 var(--font-hand);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.item[aria-current],
+.item:hover {
+  color: var(--pen-blue);
+}
+
+.links {
+  --links-gap: calc(28 * var(--u));
+  margin-top: auto;
+  padding-left: 8px;
+  font: calc(32 * var(--u)) / 1.1 var(--font-hand);
+}
+
+@media (min-width: 768px) {
+  .tab {
+    padding: calc(4px * var(--s)) calc(22px * var(--s)) calc(4px * var(--s))
+      calc(20px * var(--s));
+    font: var(--text-note);
+  }
+
+  .menuTab {
+    top: calc(14px * var(--s));
+    left: var(--binding-w);
+  }
+
+  .menu {
+    --menu-s: var(--s);
+  }
+
+  .sheet {
+    right: auto;
+    width: calc(520px * var(--s));
+  }
+
+  .closeTab {
+    top: calc(112px * var(--s));
+    left: 100%;
+  }
+
+  .page {
+    padding: calc(40px * var(--s)) calc(20px * var(--s)) calc(83px * var(--s))
+      calc(112px * var(--s));
+  }
+
+  .home {
+    gap: calc(20px * var(--s));
+  }
+
+  .avatar {
+    width: calc(80px * var(--s));
+    margin-top: calc(12px * var(--s));
+  }
+
+  .hello {
+    font-size: calc(56px * var(--s));
+    line-height: 1;
+  }
+
+  .name,
+  .item {
+    font-size: calc(64px * var(--s));
+    line-height: 1;
+  }
+
+  .items {
+    gap: calc(36px * var(--s));
+    padding: calc(58px * var(--s)) 0 calc(48px * var(--s));
+  }
+
+  .item {
+    padding: calc(6px * var(--s)) calc(20px * var(--s));
+  }
+
+  .links {
+    --links-gap: calc(28px * var(--s));
+    padding-left: 0;
+    font-size: calc(32px * var(--s));
+    line-height: 1.1;
+  }
+}
+
+/* Short laptop windows: tighten the menu so it fits without scrolling */
+@media (min-width: 768px) and (max-height: 820px) {
+  .items {
+    gap: calc(14px * var(--s));
+    padding: calc(40px * var(--s)) 0 calc(24px * var(--s));
+  }
+
+  .page {
+    padding-bottom: calc(32px * var(--s));
+  }
+}

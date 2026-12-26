@@ -10,6 +10,14 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  background: var(--paper);
+  transition: background-color 0.45s;
+}
+
+/* While the menu is open, grey out the strip beside the page too */
+html:has(.paper[inert]) {
+  background: color-mix(in srgb, var(--ink), var(--paper));
 }
 
 body {
@@ -73,8 +81,8 @@ button {
 .paper {
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
-  padding: 76px var(--page-right) 40px var(--page-left);
+  min-height: 100svh;
+  padding: var(--page-top) var(--page-right) 40px var(--page-left);
   background: var(--paper);
 }
 
@@ -106,6 +114,26 @@ button {
     repeat-y;
 }
 
+/* Page turn: the old page swings away on its binding and shows the new one.
+   Links with the `viewTransition` prop start it. */
+::view-transition-old(root) {
+  z-index: 1;
+  transform-origin: left center;
+  animation: turn-page 0.5s ease-in both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes turn-page {
+  to {
+    transform: perspective(2400px) rotateY(-90deg);
+  }
+}
+
 /* Turn animations off for people whose device asks for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -115,5 +143,10 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+    opacity: 0;
   }
 }

@@ -1,0 +1,8 @@
+/* The text size comes from wherever the links are placed */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px var(--links-gap, calc(28px * var(--s)));
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,40 @@
+.mark {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.titleCircle {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--pen-red);
+  stroke-width: 4.8px;
+}
+
+.menuCircle {
+  top: calc(-18px * var(--menu-s));
+  left: calc(-28px * var(--menu-s));
+  width: calc(100% + 56px * var(--menu-s));
+  height: calc(100% + 36px * var(--menu-s));
+  stroke: var(--pen-red);
+  stroke-width: calc(3px * var(--menu-s));
+}
+
+.menuUnderline {
+  bottom: calc(3px * var(--menu-s));
+  left: calc(14px * var(--menu-s));
+  width: calc(100% - 24px * var(--menu-s));
+  height: calc(9px * var(--menu-s));
+  stroke: var(--ink);
+  stroke-width: calc(2px * var(--menu-s));
+}
+
+@media (min-width: 768px) {
+  .titleCircle {
+    stroke-width: calc(7.6px * var(--s));
+  }
+}
