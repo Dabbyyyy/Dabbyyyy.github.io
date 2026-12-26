@@ -17,6 +17,9 @@
 
   /* Tape, sticky notes and notice board */
   --tape: #f3de8a;
+  --note: #ffe98a;
+  --note-pale: #fdf6d8;
+  --note-shadow: #d6d3c0;
   --board: #e4d3b5;
   --board-edge: #a5845a;
 

@@ -1,0 +1,56 @@
+.labels {
+  font-size: 21px;
+}
+
+.lanes rect {
+  fill: var(--paper-back);
+}
+
+.sound circle {
+  fill: var(--pen-red);
+}
+
+.sound path {
+  fill: none;
+  stroke: var(--pen-red);
+  stroke-width: 3;
+}
+
+.head {
+  fill: #fff;
+  stroke: var(--pen-blue);
+  stroke-width: 3;
+}
+
+.labels .block {
+  fill: var(--pen-red);
+  stroke: none;
+}
+
+.you {
+  fill: var(--pen-blue);
+}
+
+.before {
+  fill: none;
+  stroke: var(--pen-blue);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.move {
+  fill: none;
+  stroke: var(--pen-blue);
+  stroke-width: 3;
+}
+
+.group {
+  fill: none;
+  stroke-dasharray: 6 5;
+}
+
+@media (max-width: 767px) {
+  .labels {
+    font-size: 26px;
+  }
+}

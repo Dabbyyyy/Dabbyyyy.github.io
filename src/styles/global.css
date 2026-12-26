@@ -53,10 +53,23 @@ h3 {
   font: var(--text-label);
 }
 
+/* The handwriting font has no bold, so strong words are written in blue pen */
+strong {
+  color: var(--pen-blue);
+  font-weight: 400;
+}
+
 img,
 video {
   display: block;
   max-width: 100%;
+}
+
+/* For text that only makes sense beside a phone picture */
+@media (min-width: 768px) {
+  .only-on-phone {
+    display: none;
+  }
 }
 
 a {
@@ -141,7 +154,7 @@ button {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 

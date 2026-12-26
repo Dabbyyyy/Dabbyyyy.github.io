@@ -2,7 +2,7 @@ import openHireImage from '../assets/images/projects/openhire/ai-question-wizard
 import thisWebsiteImage from '../assets/images/projects/this-website/menu-open.png'
 import ticketTailorImage from '../assets/images/projects/ticket-tailor/sign-in.png'
 import towerDefenceImage from '../assets/images/projects/tower-defense-ui/map-selection.jpg'
-import vrImage from '../assets/images/projects/vr-spatial-audio/pregame-ui-updated.jpg'
+import vrImage from '../assets/images/projects/vr-spatial-audio/case-study/road.jpg'
 import type { Project } from '../types/content'
 
 /** The order here sets the order on All Projects and of Previous and Next */
@@ -14,7 +14,7 @@ export const projects: Project[] = [
     summary:
       'Can 3D sound help you dodge hazards faster in noisy VR? I built a Unity prototype to explore it.',
     image: vrImage,
-    imageAlt: 'VR start screen above a green road, with two hand controllers',
+    imageAlt: 'Three-lane road in VR, with a hand controller on each side',
     featured: true,
   },
   {

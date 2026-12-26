@@ -1,0 +1,6 @@
+.wayOut {
+  fill: none;
+  stroke: var(--pen-red);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 5;
+}

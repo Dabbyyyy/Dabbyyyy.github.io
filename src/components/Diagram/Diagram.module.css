@@ -1,0 +1,87 @@
+.frame {
+  max-width: 480px;
+  padding: 8px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+}
+
+.frame svg {
+  display: block;
+  width: 100%;
+  fill: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.frame rect {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.frame .boxTitle {
+  fill: var(--pen-blue);
+  font-size: 21px;
+}
+
+.keyText {
+  text-anchor: start;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.mine rect {
+  fill: #fff3b8;
+}
+
+.shared rect {
+  fill: #d9e4fb;
+}
+
+.others rect {
+  fill: var(--paper-back);
+  stroke-dasharray: 7 5;
+}
+
+.part rect {
+  fill: var(--paper-back);
+}
+
+.plain rect {
+  fill: #fff;
+}
+
+.good rect {
+  fill: #e3f1df;
+}
+
+.frame .warning rect {
+  fill: #fff;
+  stroke: var(--pen-red);
+}
+
+.frame .warning .boxTitle {
+  fill: var(--pen-red);
+}
+
+@media (max-width: 767px) {
+  .frame .notOnPhone {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .frame {
+    max-width: calc(640px * var(--s));
+    padding: calc(10px * var(--s));
+    border-width: calc(1.5px * var(--s));
+  }
+
+  .frame .onlyOnPhone {
+    display: none;
+  }
+}

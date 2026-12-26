@@ -1,0 +1,58 @@
+/* Everything in a section sits one ruled line apart */
+.section,
+.textAndPicture > div:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--line-gap);
+}
+
+.section {
+  margin-top: 44px;
+}
+
+/* Headings sit a little closer to what follows them */
+.section > h2 {
+  margin-bottom: -10px;
+}
+
+/* Keep lines of text short enough to read */
+.section > p {
+  max-width: calc(1000px * var(--s));
+}
+
+.textAndPicture,
+.photoPairs {
+  display: grid;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    margin-top: calc(64px * var(--s));
+  }
+
+  .photoPairs {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(40px * var(--s));
+  }
+
+  .smallerPhoto {
+    max-width: calc(760px * var(--s));
+  }
+}
+
+@media (min-width: 1200px) {
+  .textAndPicture {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .pictureOnLeft > div:first-child {
+    order: 1;
+  }
+
+  .textAndPicture,
+  .photoPairs {
+    column-gap: calc(60px * var(--s));
+  }
+}

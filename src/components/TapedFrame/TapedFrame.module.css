@@ -1,0 +1,32 @@
+.frame {
+  position: relative;
+  padding: 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-back);
+}
+
+/* Tape */
+.frame::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  z-index: 1;
+  width: 64px;
+  height: 18px;
+  background: var(--tape);
+  translate: -50% 0;
+}
+
+@media (min-width: 768px) {
+  .frame {
+    padding: calc(10px * var(--s));
+    border-width: calc(1.5px * var(--s));
+  }
+
+  .frame::before {
+    top: calc(-15px * var(--s));
+    width: calc(110px * var(--s));
+    height: calc(30px * var(--s));
+  }
+}

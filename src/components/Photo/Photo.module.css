@@ -1,0 +1,38 @@
+.photo {
+  max-width: 480px;
+  margin: 0;
+}
+
+.photo img {
+  width: 100%;
+  height: auto;
+}
+
+.photo img + .onlyOnPhone:nth-of-type(n + 3) {
+  margin-top: 10px;
+}
+
+.photo figcaption {
+  margin-top: 12px;
+  font: var(--text-label);
+}
+
+@media (max-width: 767px) {
+  .notOnPhone {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .photo {
+    max-width: none;
+  }
+
+  .onlyOnPhone {
+    display: none;
+  }
+
+  .photo figcaption {
+    margin-top: calc(14px * var(--s));
+  }
+}

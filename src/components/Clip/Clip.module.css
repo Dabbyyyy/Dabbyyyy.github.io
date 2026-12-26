@@ -1,0 +1,65 @@
+.clip {
+  max-width: 480px;
+  margin: 0;
+}
+
+.screen {
+  position: relative;
+}
+
+.screen video {
+  width: 100%;
+  height: auto;
+  background: #fff;
+  object-fit: contain;
+}
+
+/* The button covers the whole picture, so a click anywhere plays the clip */
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.play svg {
+  width: 60px;
+  transition: scale 0.15s;
+}
+
+.play:hover svg {
+  scale: 1.08;
+}
+
+.play circle {
+  fill: rgb(255 255 255 / 92%);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.play path {
+  fill: var(--ink);
+}
+
+.clip figcaption {
+  margin-top: 12px;
+  font: var(--text-label);
+}
+
+@media (min-width: 768px) {
+  .clip {
+    max-width: calc(680px * var(--s));
+  }
+
+  .play svg {
+    width: calc(68px * var(--s));
+  }
+
+  .clip figcaption {
+    margin-top: calc(14px * var(--s));
+  }
+}

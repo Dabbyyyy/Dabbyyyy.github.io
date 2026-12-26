@@ -15,3 +15,10 @@ export type Entry = {
   title: string
   text: string
 }
+
+export type Picture = {
+  src: string
+  /** Real size in pixels. The browser uses it to save space while loading. */
+  width: number
+  height: number
+}
