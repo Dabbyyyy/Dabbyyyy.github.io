@@ -1,75 +1,79 @@
-# React + TypeScript + Vite
+# Aaradheya Sharma's portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My portfolio site, designed to look and feel like a notebook. The menu flips open like a page, and moving between pages turns one over.
 
-Currently, two official plugins are available:
+**Live website:** https://dabbyyyy.github.io
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Contents
 
-## React Compiler
+- **About me:** A short introduction, featured projects, experience, education and skills
+- **All Projects:** Every project, pinned to a notice board. Clicking on each project's card leads to the respective Case Study page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The pages are laid out for both phone and PC displays. The menu works with a keyboard, and the animations switch off for people who have the 'reduced motion' setting enabled on their computers.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React and TypeScript, with React Router for the pages
+- Vite
+- CSS Modules
+- GitHub Actions and GitHub Pages
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+The design was made as a protoype in Figma first.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## How to run it on your computer
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+You need [Node.js](https://nodejs.org) 22.22 or newer.
 
+```sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Runs the site locally and updates as you edit |
+| `npm run build` | Checks the types and builds the site into `dist` |
+| `npm run preview` | Runs the built site locally |
+| `npm run lint` | Checks the code for common mistakes |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Repo structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+portfolio/
+├── .github/workflows/
+│   └── deploy.yml           # Builds and publishes the site on every push to main
+├── public/
+│   ├── previews/            # Link preview pictures, one per page
+│   ├── apple-touch-icon.png # iPhone home screen icon
+│   ├── favicon.svg          # Tab icon
+│   └── robots.txt
+├── src/
+│   ├── assets/              # Images and videos used on the pages
+│   ├── components/          # Shared parts, such as the menu and project cards
+│   ├── data/
+│   │   ├── experience.ts    # Experience and education
+│   │   ├── pages.ts         # Page titles, descriptions and link previews
+│   │   ├── projects.ts      # Project cards and their order
+│   │   ├── site.ts          # Name, tab title and contact links
+│   │   └── skills.ts        # Skills list
+│   ├── pages/
+│   │   ├── case-studies/    # One file per case study
+│   │   ├── About.tsx        # Landing page
+│   │   ├── AllProjects.tsx
+│   │   └── NotFound.tsx
+│   ├── styles/
+│   │   ├── global.css       # Base styles and the notebook paper
+│   │   └── tokens.css       # Colours, fonts and sizes
+│   ├── types/               # Shared TypeScript types
+│   ├── App.tsx              # Routes
+│   └── main.tsx             # Starts the app
+├── index.html
+├── package.json
+└── vite.config.ts           # Build setup, page files and sitemap
 ```
+
+To add a page, add its route to `src/App.tsx` and its details to `src/data/pages.ts`. The build stops if either the details or the preview picture is missing.
+
+## Putting it live
+
+Every push to `main` builds the site and publishes it to GitHub Pages. The steps are in the workflow `.github/workflows/deploy.yml`.

@@ -1,6 +1,7 @@
 export const site = {
   name: 'Aaradheya Sharma',
   title: 'Aaradheya Sharma',
+  url: 'https://dabbyyyy.github.io',
 }
 
 /** Shown in this order in the menu, on About me and at the foot of every page */
